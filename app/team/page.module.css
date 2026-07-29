@@ -1,0 +1,596 @@
+/* ============================================================
+   TEAM HERO
+   ============================================================ */
+.teamHero {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 215px 24px 80px;
+}
+
+.heroCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+}
+
+.heroContent {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+}
+
+.badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-lime);
+    background: var(--accent-lime-dim);
+    padding: 6px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(170, 98, 246, 0.15);
+    margin-bottom: 20px;
+}
+
+.heroTitle {
+    font-family: var(--font-heading);
+    font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.subhead {
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    color: var(--text-secondary);
+    margin-top: 20px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+}
+
+.ctaGroup {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 36px;
+}
+
+.ctaPrimary {
+    padding: 14px 40px;
+    border-radius: 50px;
+    background: var(--accent-violet);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: transform var(--transition), box-shadow var(--transition);
+    box-shadow: 0 0 30px var(--accent-violet-dim);
+}
+
+.ctaPrimary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 60px var(--accent-violet);
+}
+
+.ctaSecondary {
+    padding: 14px 36px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border-color);
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.ctaSecondary:hover {
+    border-color: var(--accent-violet);
+    color: var(--text-primary);
+    transform: scale(1.03);
+}
+
+.scrollHint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+}
+
+.scrollHint svg {
+    stroke: var(--text-muted);
+}
+
+/* ============================================================
+   TEAM GRID
+   ============================================================ */
+.teamGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.teamCard {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: all var(--transition);
+    position: relative;
+}
+
+.teamCard:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-violet);
+    box-shadow: 0 20px 60px var(--shadow-color);
+}
+
+.photoWrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    background: var(--bg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photoWrap .photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.5) contrast(1.1);
+    transition: filter 0.6s, transform 0.6s;
+}
+
+.teamCard:hover .photo {
+    filter: grayscale(0) contrast(1);
+    transform: scale(1.04);
+}
+
+.photoPlaceholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+}
+
+.placeholderInitial {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--accent-violet);
+    opacity: 0.35;
+    user-select: none;
+}
+
+.roleBadge {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: #fff;
+    background: rgba(139, 92, 255, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 4px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.statusDot {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 16px #4ade80;
+    border: 2px solid var(--bg-card);
+}
+
+.cardInfo {
+    padding: 24px 24px 28px;
+}
+
+.memberName {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+}
+
+.memberRole {
+    font-size: 0.85rem;
+    color: var(--accent-violet);
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.memberBio {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.funFact {
+    font-size: 0.78rem;
+    color: var(--accent-lime);
+    font-family: var(--font-mono);
+    background: var(--accent-lime-dim);
+    padding: 4px 16px;
+    border-radius: 50px;
+    display: inline-block;
+    border: 1px solid rgba(170, 98, 246, 0.1);
+    margin-bottom: 16px;
+}
+
+.connectBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 22px;
+    border-radius: 50px;
+    background: #0a66c2;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all var(--transition);
+    text-decoration: none;
+}
+
+.connectBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(10, 102, 194, 0.4);
+    color: #fff;
+}
+
+/* Hiring card */
+.hiringCard {
+    background: var(--accent-violet-dim);
+    border-radius: var(--radius);
+    border: 2px dashed var(--accent-violet);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 48px 28px;
+    min-height: 320px;
+    transition: all var(--transition);
+}
+
+.hiringCard:hover {
+    box-shadow: 0 20px 60px var(--shadow-color);
+    transform: translateY(-4px);
+}
+
+.hiringIcon {
+    color: var(--accent-violet);
+    margin-bottom: 16px;
+}
+
+.hiringCard h4 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent-violet);
+    margin-bottom: 6px;
+}
+
+.hiringCard p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 260px;
+    margin: 0 auto;
+}
+
+.rolesList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 16px 0;
+}
+
+.roleTag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 4px 14px;
+    border-radius: 50px;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.btnHiring {
+    margin-top: 4px;
+    padding: 12px 36px;
+    border-radius: 50px;
+    background: var(--accent-violet);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all var(--transition);
+    display: inline-block;
+    text-decoration: none;
+}
+
+.btnHiring:hover {
+    box-shadow: 0 0 40px var(--accent-violet-dim);
+    transform: scale(1.04);
+    color: #fff;
+}
+
+/* ============================================================
+   VALUES / CULTURE
+   ============================================================ */
+.valuesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.valueCard {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    padding: 32px 24px;
+    text-align: center;
+    transition: all var(--transition);
+}
+
+.valueCard:hover {
+    border-color: var(--accent-violet);
+    box-shadow: 0 20px 60px var(--shadow-color);
+    transform: translateY(-4px);
+}
+
+.valueIcon {
+    color: var(--accent-violet);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: center;
+}
+
+.valueCard h4 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.valueCard p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* ============================================================
+   IMPACT STATS
+   ============================================================ */
+.impactGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.impactStat {
+    text-align: center;
+    padding: 28px 16px;
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    transition: all var(--transition);
+}
+
+.impactStat:hover {
+    border-color: var(--accent-violet);
+    box-shadow: 0 0 40px var(--accent-violet-dim);
+    transform: translateY(-4px);
+}
+
+.impactNumber {
+    font-family: var(--font-heading);
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 900;
+    color: var(--accent-violet);
+    line-height: 1;
+}
+
+.impactLabel {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .impactGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .impactGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+    .impactStat {
+        padding: 18px 12px;
+    }
+}
+
+/* ============================================================
+   CONNECT / DUAL CTA
+   ============================================================ */
+.connectGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 40px;
+    align-items: start;
+}
+
+.connectCard {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    padding: 40px 32px;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.connectCard:hover {
+    border-color: var(--accent-violet);
+    box-shadow: 0 20px 60px var(--shadow-color);
+    transform: translateY(-4px);
+}
+
+.cardTag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--accent-lime);
+    background: var(--accent-lime-dim);
+    padding: 3px 14px;
+    border-radius: 50px;
+    border: 1px solid rgba(170, 98, 246, 0.1);
+    margin-bottom: 14px;
+}
+
+.cardIconBig {
+    color: var(--accent-violet);
+    margin-bottom: 14px;
+}
+
+.connectCard h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.connectCard > p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.featureList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.feat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.checkIcon {
+    color: var(--accent-lime);
+    flex-shrink: 0;
+}
+
+.btnSolid {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 36px;
+    border-radius: 50px;
+    background: var(--accent-violet);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all var(--transition);
+    text-decoration: none;
+}
+
+.btnSolid:hover {
+    box-shadow: 0 0 50px var(--accent-violet-dim);
+    transform: scale(1.04);
+    color: #fff;
+}
+
+.btnOutline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 36px;
+    border-radius: 50px;
+    background: transparent;
+    border: 1.5px solid var(--border-color);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all var(--transition);
+    text-decoration: none;
+}
+
+.btnOutline:hover {
+    border-color: var(--accent-violet);
+    color: var(--text-primary);
+    transform: scale(1.03);
+}
+
+@media (max-width: 768px) {
+    .connectGrid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .connectCard {
+        padding: 28px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .teamGrid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .valuesGrid {
+        grid-template-columns: 1fr;
+    }
+}
